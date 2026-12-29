@@ -1,0 +1,37 @@
+version = "1.0"
+
+[metadata]
+id = "browser-focus-traversal-modal-22597"
+order_id = 22597
+bid_id = 86437
+title = "Keyboard Focus Traversal & Restoration: tabindex Ordering, Hidden/Disabled/Inert Filtering, Nested Modal Traps, and Trigger-Removed Fallback"
+category = "feature-implementation"
+domain = "browser-engine"
+difficulty = "expert"
+language = "python"
+python_min_version = "3.12"
+stdlib_only = true
+tags = [
+  "browser-engine",
+  "accessibility",
+  "focus-traversal",
+  "tabindex",
+  "inert-visibility",
+  "nested-modal-trap",
+  "focus-restoration",
+  "feature-implementation"
+]
+
+[verifier]
+timeout_sec = 120.0
+entrypoint = "tests/test.sh"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 2048
+network = false

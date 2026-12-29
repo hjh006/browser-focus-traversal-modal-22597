@@ -1,0 +1,31 @@
+test_01_cli_sample_invocation (test_base.TestBaselineFocusSmoke.test_01_cli_sample_invocation) ... ok
+test_02_flat_dom_tab_order_and_wrap (test_base.TestBaselineFocusSmoke.test_02_flat_dom_tab_order_and_wrap) ... ok
+test_03_shift_tab_reverse_and_wrap (test_base.TestBaselineFocusSmoke.test_03_shift_tab_reverse_and_wrap) ... ok
+test_04_programmatic_focus_and_blur (test_base.TestBaselineFocusSmoke.test_04_programmatic_focus_and_blur) ... ok
+test_05_focus_rejects_non_focusable_and_missing (test_base.TestBaselineFocusSmoke.test_05_focus_rejects_non_focusable_and_missing) ... ok
+test_06_link_requires_non_empty_href (test_base.TestBaselineFocusSmoke.test_06_link_requires_non_empty_href) ... ok
+test_07_insert_node_updates_focus_order (test_base.TestBaselineFocusSmoke.test_07_insert_node_updates_focus_order) ... ok
+test_08_empty_dom_no_focusables (test_base.TestBaselineFocusSmoke.test_08_empty_dom_no_focusables) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.129s
+
+OK
+RUNNER RESULT: passed=False cases=6/45 blockers=525 rubric_100=37.55
+  FIRST DIFF: {"case_id": "core_01_positive_tabindex_ascending_before_zero", "step": 0, "field": "candidate_sequence", "expected": ["p1", "p2", "p3", "z1", "z2"], "actual": ["z1", "p3", "p1", "z2"]}
+  FAIL core_01_positive_tabindex_ascending_before_zero: first_diff={'step': 0, 'field': 'candidate_sequence', 'expected': ['p1', 'p2', 'p3', 'z1', 'z2'], 'actual': ['z1', 'p3', 'p1', 'z2']} blockers=['B2_TABINDEX_ORDERING:step_0_candidate_sequence', 'B2_TABINDEX_ORDERING:step_0_focus_order']
+  FAIL core_02_positive_tabindex_tie_breaks_by_dom_order: first_diff={'step': 0, 'field': 'candidate_sequence', 'expected': ['t1_first', 't1_second', 't2_first', 't2_second', 't2_third', 'z0'], 'actual': ['t2_first', 't1_first', 't2_second', 't2_third', 'z0']} blockers=['B2_TABINDEX_ORDERING:step_0_candidate_sequence', 'B2_TABINDEX_ORDERING:step_0_focus_order']
+  FAIL core_03_tabindex_neg1_programmatic_only: first_diff={'step': 0, 'field': 'candidate_sequence', 'expected': ['b1', 'b2', 'b3'], 'actual': ['b1', 'b2', 'btn_neg', 'b3']} blockers=['B2_TABINDEX_ORDERING:step_0_neg1_in_sequence(btn_neg)', 'B2_TABINDEX_ORDERING:step_0_candidate_sequence']
+  FAIL core_04_tabindex_neg1_interior_with_positive_tabindex: first_diff={'step': 0, 'field': 'ok', 'expected': True, 'actual': False} blockers=['B2_TABINDEX_ORDERING:step_0_ok', 'B2_TABINDEX_ORDERING:step_0_active_element']
+  FAIL core_05_disabled_controls_excluded: first_diff={'step': 0, 'field': 'candidate_sequence', 'expected': ['b_ok1', 'child_inside_dis_wrap', 'b_ok2'], 'actual': ['b_ok1', 'b_dis_nat', 'b_dis_pos', 'child_inside_dis_wrap', 'b_ok2']} blockers=['B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_invalid_in_sequence(b_dis_nat)', 'B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_candidate_sequence']
+  FAIL core_06_hidden_and_display_none_subtree_masking: first_diff={'step': 0, 'field': 'candidate_sequence', 'expected': ['b1', 'b2'], 'actual': ['b1', 'hid_child', 'none_child', 'none_link', 'self_hid', 'self_none', 'b2']} blockers=['B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_invalid_in_sequence(hid_child)', 'B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_candidate_sequence']
+  FAIL core_07_inert_subtree_masking: first_diff={'step': 0, 'field': 'candidate_sequence', 'expected': ['b1', 'b2'], 'actual': ['b1', 'inert_pos', 'inert_vis_override', 'self_inert', 'b2']} blockers=['B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_invalid_in_sequence(inert_pos)', 'B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_candidate_sequence']
+  FAIL core_08_visibility_hidden_with_visible_override: first_diff={'step': 0, 'field': 'candidate_sequence', 'expected': ['b0', 'v_vis_btn', 'v_inh_vis', 'b_end'], 'actual': ['b0', 'v_inh_hid', 'v_vis_btn', 'v_inh_vis', 'v_re_hid_btn', 'b_end']} blockers=['B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_invalid_in_sequence(v_inh_hid)', 'B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_candidate_sequence']
+  FAIL core_09_visibility_override_blocked_by_hidden_display_inert_disabled: first_diff={'step': 0, 'field': 'candidate_sequence', 'expected': ['ok_btn', 'v5_ok'], 'actual': ['ok_btn', 'v1', 'v2', 'v3', 'v4_dis', 'v5_ok']} blockers=['B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_invalid_in_sequence(v1)', 'B3_INVALID_HIDDEN_DISABLED_FOCUS:step_0_candidate_sequence']
+  FAIL core_10_single_modal_trap_and_wrap: first_diff={'step': 0, 'field': 'active_element', 'expected': 'm_in', 'actual': 'open_btn'} blockers=['B4_MODAL_ESCAPE_OR_NESTING:step_0_escaped_modal(open_btn_not_in_modal1)', 'B4_MODAL_ESCAPE_OR_NESTING:step_0_candidate_escaped_modal(bg1)']
+  FAIL core_11_modal_initial_focus_autofocus_priority: first_diff={'step': 0, 'field': 'active_element', 'expected': 'af_winner', 'actual': 'trig'} blockers=['B4_MODAL_ESCAPE_OR_NESTING:step_0_escaped_modal(trig_not_in_m1)', 'B4_MODAL_ESCAPE_OR_NESTING:step_0_candidate_escaped_modal(trig)']
+  FAIL core_12_modal_initial_focus_positive_tabindex_and_root_fallback: first_diff={'step': 0, 'field': 'active_element', 'expected': 'm_p1', 'actual': 'trig'} blockers=['B4_MODAL_ESCAPE_OR_NESTING:step_0_escaped_modal(trig_not_in_m_pos)', 'B4_MODAL_ESCAPE_OR_NESTING:step_0_candidate_escaped_modal(trig)']
+  FAIL core_13_nested_three_level_modals_lifo: first_diff={'step': 0, 'field': 'active_element', 'expected': 'm1_a', 'actual': 'doc_open'} blockers=['B4_MODAL_ESCAPE_OR_NESTING:step_0_escaped_modal(doc_open_not_in_m1)', 'B4_MODAL_ESCAPE_OR_NESTING:step_0_candidate_escaped_modal(doc_open)']
+  FAIL core_14_nested_modal_force_close_outer_unwinds_children: first_diff={'step': 0, 'field': 'active_element', 'expected': 'm1_trig', 'actual': 'doc_trig'} blockers=['B4_MODAL_ESCAPE_OR_NESTING:step_0_escaped_modal(doc_trig_not_in_m1)', 'B4_MODAL_ESCAPE_OR_NESTING:step_0_candidate_escaped_modal(doc_trig)']
+  FAIL core_15_fallback_tier1_trigger_removed_following_sibling: first_diff={'step': 0, 'field': 'active_element', 'expected': 'm_ok', 'actual': 'b_trig'} blockers=['B4_MODAL_ESCAPE_OR_NESTING:step_0_escaped_modal(b_trig_not_in_m1)', 'B4_MODAL_ESCAPE_OR_NESTING:step_0_candidate_escaped_modal(b_prev)']
+REWARD=0

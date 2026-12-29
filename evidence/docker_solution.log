@@ -1,0 +1,15 @@
+test_01_cli_sample_invocation (test_base.TestBaselineFocusSmoke.test_01_cli_sample_invocation) ... ok
+test_02_flat_dom_tab_order_and_wrap (test_base.TestBaselineFocusSmoke.test_02_flat_dom_tab_order_and_wrap) ... ok
+test_03_shift_tab_reverse_and_wrap (test_base.TestBaselineFocusSmoke.test_03_shift_tab_reverse_and_wrap) ... ok
+test_04_programmatic_focus_and_blur (test_base.TestBaselineFocusSmoke.test_04_programmatic_focus_and_blur) ... ok
+test_05_focus_rejects_non_focusable_and_missing (test_base.TestBaselineFocusSmoke.test_05_focus_rejects_non_focusable_and_missing) ... ok
+test_06_link_requires_non_empty_href (test_base.TestBaselineFocusSmoke.test_06_link_requires_non_empty_href) ... ok
+test_07_insert_node_updates_focus_order (test_base.TestBaselineFocusSmoke.test_07_insert_node_updates_focus_order) ... ok
+test_08_empty_dom_no_focusables (test_base.TestBaselineFocusSmoke.test_08_empty_dom_no_focusables) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.181s
+
+OK
+RUNNER RESULT: passed=True cases=45/45 blockers=0 rubric_100=100.0
+REWARD=1

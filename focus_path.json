@@ -1,0 +1,1693 @@
+{
+  "task_id": "browser-focus-traversal-modal-22597",
+  "order_id": 22597,
+  "bid_id": 86437,
+  "schema_fields": {
+    "active_layer": "Active scope layer (document root id or topmost open modal id)",
+    "candidate_sequence": "Ordered sequential focus candidates (positive tabindex then tabindex=0) in active layer",
+    "actual_focus": "Focused element id after action (or null)",
+    "fallback_reason": "Restoration tier when focus was restored/recovered (or null)"
+  },
+  "scenarios": [
+    {
+      "case_id": "core_02_positive_tabindex_tie_breaks_by_dom_order",
+      "category": "core",
+      "sub_category": "core",
+      "initial_focus": null,
+      "final_active_layer": "doc",
+      "final_modal_stack": [],
+      "final_candidate_sequence": [
+        "t1_first",
+        "t1_second",
+        "t2_first",
+        "t2_second",
+        "t2_third",
+        "z0"
+      ],
+      "final_actual_focus": "t2_third",
+      "steps": [
+        {
+          "step": 0,
+          "action": {
+            "type": "get_focus_order"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "t1_first",
+            "t1_second",
+            "t2_first",
+            "t2_second",
+            "t2_third",
+            "z0"
+          ],
+          "actual_focus": null,
+          "fallback_reason": null
+        },
+        {
+          "step": 1,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "t1_first",
+            "t1_second",
+            "t2_first",
+            "t2_second",
+            "t2_third",
+            "z0"
+          ],
+          "actual_focus": "t1_first",
+          "fallback_reason": null
+        },
+        {
+          "step": 2,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "t1_first",
+            "t1_second",
+            "t2_first",
+            "t2_second",
+            "t2_third",
+            "z0"
+          ],
+          "actual_focus": "t1_second",
+          "fallback_reason": null
+        },
+        {
+          "step": 3,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "t1_first",
+            "t1_second",
+            "t2_first",
+            "t2_second",
+            "t2_third",
+            "z0"
+          ],
+          "actual_focus": "t2_first",
+          "fallback_reason": null
+        },
+        {
+          "step": 4,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "t1_first",
+            "t1_second",
+            "t2_first",
+            "t2_second",
+            "t2_third",
+            "z0"
+          ],
+          "actual_focus": "t2_second",
+          "fallback_reason": null
+        },
+        {
+          "step": 5,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "t1_first",
+            "t1_second",
+            "t2_first",
+            "t2_second",
+            "t2_third",
+            "z0"
+          ],
+          "actual_focus": "t2_third",
+          "fallback_reason": null
+        },
+        {
+          "step": 6,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "t1_first",
+            "t1_second",
+            "t2_first",
+            "t2_second",
+            "t2_third",
+            "z0"
+          ],
+          "actual_focus": "z0",
+          "fallback_reason": null
+        },
+        {
+          "step": 7,
+          "action": {
+            "type": "shift_tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "t1_first",
+            "t1_second",
+            "t2_first",
+            "t2_second",
+            "t2_third",
+            "z0"
+          ],
+          "actual_focus": "t2_third",
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "core_08_visibility_hidden_with_visible_override",
+      "category": "core",
+      "sub_category": "core",
+      "initial_focus": null,
+      "final_active_layer": "doc",
+      "final_modal_stack": [],
+      "final_candidate_sequence": [
+        "b0",
+        "v_vis_btn",
+        "v_inh_vis",
+        "b_end"
+      ],
+      "final_actual_focus": "v_inh_vis",
+      "steps": [
+        {
+          "step": 0,
+          "action": {
+            "type": "get_focus_order"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b0",
+            "v_vis_btn",
+            "v_inh_vis",
+            "b_end"
+          ],
+          "actual_focus": null,
+          "fallback_reason": null
+        },
+        {
+          "step": 1,
+          "action": {
+            "type": "focus",
+            "id": "v_inh_hid"
+          },
+          "ok": false,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b0",
+            "v_vis_btn",
+            "v_inh_vis",
+            "b_end"
+          ],
+          "actual_focus": null,
+          "fallback_reason": null
+        },
+        {
+          "step": 2,
+          "action": {
+            "type": "focus",
+            "id": "v_re_hid_btn"
+          },
+          "ok": false,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b0",
+            "v_vis_btn",
+            "v_inh_vis",
+            "b_end"
+          ],
+          "actual_focus": null,
+          "fallback_reason": null
+        },
+        {
+          "step": 3,
+          "action": {
+            "type": "focus",
+            "id": "v_vis_btn"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b0",
+            "v_vis_btn",
+            "v_inh_vis",
+            "b_end"
+          ],
+          "actual_focus": "v_vis_btn",
+          "fallback_reason": null
+        },
+        {
+          "step": 4,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b0",
+            "v_vis_btn",
+            "v_inh_vis",
+            "b_end"
+          ],
+          "actual_focus": "v_inh_vis",
+          "fallback_reason": null
+        },
+        {
+          "step": 5,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b0",
+            "v_vis_btn",
+            "v_inh_vis",
+            "b_end"
+          ],
+          "actual_focus": "b_end",
+          "fallback_reason": null
+        },
+        {
+          "step": 6,
+          "action": {
+            "type": "shift_tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b0",
+            "v_vis_btn",
+            "v_inh_vis",
+            "b_end"
+          ],
+          "actual_focus": "v_inh_vis",
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "core_12_modal_initial_focus_positive_tabindex_and_root_fallback",
+      "category": "core",
+      "sub_category": "core",
+      "initial_focus": "trig",
+      "final_active_layer": "doc",
+      "final_modal_stack": [],
+      "final_candidate_sequence": [
+        "m_p1",
+        "trig",
+        "m_z1"
+      ],
+      "final_actual_focus": "trig",
+      "steps": [
+        {
+          "step": 0,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m_pos"
+          },
+          "ok": true,
+          "active_layer": "m_pos",
+          "modal_stack": [
+            "m_pos"
+          ],
+          "candidate_sequence": [
+            "m_p1",
+            "m_z1"
+          ],
+          "actual_focus": "m_p1",
+          "fallback_reason": null
+        },
+        {
+          "step": 1,
+          "action": {
+            "type": "close_modal"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "m_p1",
+            "trig",
+            "m_z1"
+          ],
+          "actual_focus": "trig",
+          "fallback_reason": "trigger"
+        },
+        {
+          "step": 2,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m_empty"
+          },
+          "ok": true,
+          "active_layer": "m_empty",
+          "modal_stack": [
+            "m_empty"
+          ],
+          "candidate_sequence": [],
+          "actual_focus": "m_empty",
+          "fallback_reason": null
+        },
+        {
+          "step": 3,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "m_empty",
+          "modal_stack": [
+            "m_empty"
+          ],
+          "candidate_sequence": [],
+          "actual_focus": "m_empty",
+          "fallback_reason": null
+        },
+        {
+          "step": 4,
+          "action": {
+            "type": "shift_tab"
+          },
+          "ok": true,
+          "active_layer": "m_empty",
+          "modal_stack": [
+            "m_empty"
+          ],
+          "candidate_sequence": [],
+          "actual_focus": "m_empty",
+          "fallback_reason": null
+        },
+        {
+          "step": 5,
+          "action": {
+            "type": "focus",
+            "id": "trig"
+          },
+          "ok": false,
+          "active_layer": "m_empty",
+          "modal_stack": [
+            "m_empty"
+          ],
+          "candidate_sequence": [],
+          "actual_focus": "m_empty",
+          "fallback_reason": null
+        },
+        {
+          "step": 6,
+          "action": {
+            "type": "close_modal"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "m_p1",
+            "trig",
+            "m_z1"
+          ],
+          "actual_focus": "trig",
+          "fallback_reason": "trigger"
+        }
+      ]
+    },
+    {
+      "case_id": "core_14_nested_modal_force_close_outer_unwinds_children",
+      "category": "core",
+      "sub_category": "core",
+      "initial_focus": "doc_trig",
+      "final_active_layer": "doc",
+      "final_modal_stack": [],
+      "final_candidate_sequence": [
+        "doc_trig",
+        "m1_trig",
+        "m2_trig",
+        "m3_btn"
+      ],
+      "final_actual_focus": "doc_trig",
+      "steps": [
+        {
+          "step": 0,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m1"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m1_trig"
+          ],
+          "actual_focus": "m1_trig",
+          "fallback_reason": null
+        },
+        {
+          "step": 1,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m2"
+          },
+          "ok": true,
+          "active_layer": "m2",
+          "modal_stack": [
+            "m1",
+            "m2"
+          ],
+          "candidate_sequence": [
+            "m2_trig"
+          ],
+          "actual_focus": "m2_trig",
+          "fallback_reason": null
+        },
+        {
+          "step": 2,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m3"
+          },
+          "ok": true,
+          "active_layer": "m3",
+          "modal_stack": [
+            "m1",
+            "m2",
+            "m3"
+          ],
+          "candidate_sequence": [
+            "m3_btn"
+          ],
+          "actual_focus": "m3_btn",
+          "fallback_reason": null
+        },
+        {
+          "step": 3,
+          "action": {
+            "type": "close_modal",
+            "modal_id": "m2"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m1_trig"
+          ],
+          "actual_focus": "m1_trig",
+          "fallback_reason": "trigger"
+        },
+        {
+          "step": 4,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m2"
+          },
+          "ok": true,
+          "active_layer": "m2",
+          "modal_stack": [
+            "m1",
+            "m2"
+          ],
+          "candidate_sequence": [
+            "m2_trig"
+          ],
+          "actual_focus": "m2_trig",
+          "fallback_reason": null
+        },
+        {
+          "step": 5,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m3"
+          },
+          "ok": true,
+          "active_layer": "m3",
+          "modal_stack": [
+            "m1",
+            "m2",
+            "m3"
+          ],
+          "candidate_sequence": [
+            "m3_btn"
+          ],
+          "actual_focus": "m3_btn",
+          "fallback_reason": null
+        },
+        {
+          "step": 6,
+          "action": {
+            "type": "close_modal",
+            "modal_id": "m1"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "doc_trig",
+            "m1_trig",
+            "m2_trig",
+            "m3_btn"
+          ],
+          "actual_focus": "doc_trig",
+          "fallback_reason": "trigger"
+        }
+      ]
+    },
+    {
+      "case_id": "core_15_fallback_tier1_trigger_removed_following_sibling",
+      "category": "core",
+      "sub_category": "core",
+      "initial_focus": "b_trig",
+      "final_active_layer": "doc",
+      "final_modal_stack": [],
+      "final_candidate_sequence": [
+        "b_prev",
+        "b_next",
+        "b_next2",
+        "m_ok"
+      ],
+      "final_actual_focus": "b_next",
+      "steps": [
+        {
+          "step": 0,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m1"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m_ok"
+          ],
+          "actual_focus": "m_ok",
+          "fallback_reason": null
+        },
+        {
+          "step": 1,
+          "action": {
+            "type": "remove_node",
+            "id": "b_trig"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m_ok"
+          ],
+          "actual_focus": "m_ok",
+          "fallback_reason": null
+        },
+        {
+          "step": 2,
+          "action": {
+            "type": "close_modal"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b_prev",
+            "b_next",
+            "b_next2",
+            "m_ok"
+          ],
+          "actual_focus": "b_next",
+          "fallback_reason": "following_sibling"
+        }
+      ]
+    },
+    {
+      "case_id": "core_17_fallback_tier3_focusable_ancestor_tabindex_neg1",
+      "category": "core",
+      "sub_category": "core",
+      "initial_focus": "b_trig",
+      "final_active_layer": "doc",
+      "final_modal_stack": [],
+      "final_candidate_sequence": [
+        "top_btn",
+        "after_btn",
+        "m_ok"
+      ],
+      "final_actual_focus": "after_btn",
+      "steps": [
+        {
+          "step": 0,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m1"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m_ok"
+          ],
+          "actual_focus": "m_ok",
+          "fallback_reason": null
+        },
+        {
+          "step": 1,
+          "action": {
+            "type": "remove_node",
+            "id": "b_trig"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m_ok"
+          ],
+          "actual_focus": "m_ok",
+          "fallback_reason": null
+        },
+        {
+          "step": 2,
+          "action": {
+            "type": "close_modal"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "top_btn",
+            "after_btn",
+            "m_ok"
+          ],
+          "actual_focus": "card",
+          "fallback_reason": "focusable_ancestor"
+        },
+        {
+          "step": 3,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "top_btn",
+            "after_btn",
+            "m_ok"
+          ],
+          "actual_focus": "after_btn",
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "case_id": "core_20_live_remove_and_set_attr_on_active_element",
+      "category": "core",
+      "sub_category": "core",
+      "initial_focus": "b2",
+      "final_active_layer": "doc",
+      "final_modal_stack": [],
+      "final_candidate_sequence": [],
+      "final_actual_focus": null,
+      "steps": [
+        {
+          "step": 0,
+          "action": {
+            "type": "remove_node",
+            "id": "b2"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b1",
+            "b3",
+            "b4",
+            "tail"
+          ],
+          "actual_focus": "b3",
+          "fallback_reason": "following_sibling"
+        },
+        {
+          "step": 1,
+          "action": {
+            "type": "set_attr",
+            "id": "b3",
+            "attrs": {
+              "disabled": true
+            }
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b1",
+            "b4",
+            "tail"
+          ],
+          "actual_focus": "b4",
+          "fallback_reason": "following_sibling"
+        },
+        {
+          "step": 2,
+          "action": {
+            "type": "set_attr",
+            "id": "b4",
+            "attrs": {
+              "hidden": true
+            }
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "b1",
+            "tail"
+          ],
+          "actual_focus": "b1",
+          "fallback_reason": "preceding_sibling"
+        },
+        {
+          "step": 3,
+          "action": {
+            "type": "set_attr",
+            "id": "b1",
+            "attrs": {
+              "visibility": "hidden"
+            }
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "tail"
+          ],
+          "actual_focus": "sec",
+          "fallback_reason": "focusable_ancestor"
+        },
+        {
+          "step": 4,
+          "action": {
+            "type": "set_attr",
+            "id": "sec",
+            "attrs": {
+              "inert": true
+            }
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "tail"
+          ],
+          "actual_focus": "tail",
+          "fallback_reason": "following_sibling"
+        },
+        {
+          "step": 5,
+          "action": {
+            "type": "set_attr",
+            "id": "tail",
+            "attrs": {
+              "display": "none"
+            }
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [],
+          "actual_focus": null,
+          "fallback_reason": "none"
+        }
+      ]
+    },
+    {
+      "case_id": "edge_19_complex_app_shell_stress_multi_modal_mutations",
+      "category": "boundary_and_regression",
+      "sub_category": "edge",
+      "initial_focus": null,
+      "final_active_layer": "doc",
+      "final_modal_stack": [],
+      "final_candidate_sequence": [
+        "skip_nav",
+        "nav_btn_2",
+        "logo_link",
+        "nav_btn_1",
+        "tb_inserted",
+        "tb_next",
+        "float_ok",
+        "inp_name",
+        "sel_role",
+        "ta_bio",
+        "sum_adv",
+        "frame_prev",
+        "area_map"
+      ],
+      "final_actual_focus": "tb_next",
+      "steps": [
+        {
+          "step": 0,
+          "action": {
+            "type": "get_focus_order"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": null,
+          "fallback_reason": null
+        },
+        {
+          "step": 1,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "skip_nav",
+          "fallback_reason": null
+        },
+        {
+          "step": 2,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "nav_btn_2",
+          "fallback_reason": null
+        },
+        {
+          "step": 3,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "logo_link",
+          "fallback_reason": null
+        },
+        {
+          "step": 4,
+          "action": {
+            "type": "focus",
+            "id": "drawer_search"
+          },
+          "ok": false,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "logo_link",
+          "fallback_reason": null
+        },
+        {
+          "step": 5,
+          "action": {
+            "type": "focus",
+            "id": "ghost_btn"
+          },
+          "ok": false,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "logo_link",
+          "fallback_reason": null
+        },
+        {
+          "step": 6,
+          "action": {
+            "type": "focus",
+            "id": "float_ok"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "float_ok",
+          "fallback_reason": null
+        },
+        {
+          "step": 7,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "inp_name",
+          "fallback_reason": null
+        },
+        {
+          "step": 8,
+          "action": {
+            "type": "focus",
+            "id": "sec_status"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "sec_status",
+          "fallback_reason": null
+        },
+        {
+          "step": 9,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "tb_prev",
+          "fallback_reason": null
+        },
+        {
+          "step": 10,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "tb_open_m1",
+          "fallback_reason": null
+        },
+        {
+          "step": 11,
+          "action": {
+            "type": "set_attr",
+            "id": "m1",
+            "attrs": {
+              "hidden": false
+            }
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "m1_save",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_open_m1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map",
+            "m1_cancel",
+            "m1_open_m2"
+          ],
+          "actual_focus": "tb_open_m1",
+          "fallback_reason": null
+        },
+        {
+          "step": 12,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m1"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m1_save",
+            "m1_cancel",
+            "m1_open_m2"
+          ],
+          "actual_focus": "m1_open_m2",
+          "fallback_reason": null
+        },
+        {
+          "step": 13,
+          "action": {
+            "type": "get_focus_order"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m1_save",
+            "m1_cancel",
+            "m1_open_m2"
+          ],
+          "actual_focus": "m1_open_m2",
+          "fallback_reason": null
+        },
+        {
+          "step": 14,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m1_save",
+            "m1_cancel",
+            "m1_open_m2"
+          ],
+          "actual_focus": "m1_save",
+          "fallback_reason": null
+        },
+        {
+          "step": 15,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m1_save",
+            "m1_cancel",
+            "m1_open_m2"
+          ],
+          "actual_focus": "m1_cancel",
+          "fallback_reason": null
+        },
+        {
+          "step": 16,
+          "action": {
+            "type": "shift_tab"
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m1_save",
+            "m1_cancel",
+            "m1_open_m2"
+          ],
+          "actual_focus": "m1_save",
+          "fallback_reason": null
+        },
+        {
+          "step": 17,
+          "action": {
+            "type": "set_attr",
+            "id": "m2",
+            "attrs": {
+              "hidden": false
+            }
+          },
+          "ok": true,
+          "active_layer": "m1",
+          "modal_stack": [
+            "m1"
+          ],
+          "candidate_sequence": [
+            "m1_save",
+            "m1_cancel",
+            "m1_open_m2"
+          ],
+          "actual_focus": "m1_save",
+          "fallback_reason": null
+        },
+        {
+          "step": 18,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m2"
+          },
+          "ok": true,
+          "active_layer": "m2",
+          "modal_stack": [
+            "m1",
+            "m2"
+          ],
+          "candidate_sequence": [
+            "m2_open_m3",
+            "m2_alt"
+          ],
+          "actual_focus": "m2_open_m3",
+          "fallback_reason": null
+        },
+        {
+          "step": 19,
+          "action": {
+            "type": "set_attr",
+            "id": "m3",
+            "attrs": {
+              "hidden": false
+            }
+          },
+          "ok": true,
+          "active_layer": "m2",
+          "modal_stack": [
+            "m1",
+            "m2"
+          ],
+          "candidate_sequence": [
+            "m2_open_m3",
+            "m2_alt"
+          ],
+          "actual_focus": "m2_open_m3",
+          "fallback_reason": null
+        },
+        {
+          "step": 20,
+          "action": {
+            "type": "open_modal",
+            "modal_id": "m3"
+          },
+          "ok": true,
+          "active_layer": "m3",
+          "modal_stack": [
+            "m1",
+            "m2",
+            "m3"
+          ],
+          "candidate_sequence": [],
+          "actual_focus": "m3",
+          "fallback_reason": null
+        },
+        {
+          "step": 21,
+          "action": {
+            "type": "tab"
+          },
+          "ok": true,
+          "active_layer": "m3",
+          "modal_stack": [
+            "m1",
+            "m2",
+            "m3"
+          ],
+          "candidate_sequence": [],
+          "actual_focus": "m3",
+          "fallback_reason": null
+        },
+        {
+          "step": 22,
+          "action": {
+            "type": "remove_node",
+            "id": "m2_open_m3"
+          },
+          "ok": true,
+          "active_layer": "m3",
+          "modal_stack": [
+            "m1",
+            "m2",
+            "m3"
+          ],
+          "candidate_sequence": [],
+          "actual_focus": "m3",
+          "fallback_reason": null
+        },
+        {
+          "step": 23,
+          "action": {
+            "type": "close_modal"
+          },
+          "ok": true,
+          "active_layer": "m2",
+          "modal_stack": [
+            "m1",
+            "m2"
+          ],
+          "candidate_sequence": [
+            "m2_alt"
+          ],
+          "actual_focus": "m2_alt",
+          "fallback_reason": "scope_first_sequential"
+        },
+        {
+          "step": 24,
+          "action": {
+            "type": "remove_node",
+            "id": "tb_open_m1"
+          },
+          "ok": true,
+          "active_layer": "m2",
+          "modal_stack": [
+            "m1",
+            "m2"
+          ],
+          "candidate_sequence": [
+            "m2_alt"
+          ],
+          "actual_focus": "m2_alt",
+          "fallback_reason": null
+        },
+        {
+          "step": 25,
+          "action": {
+            "type": "close_modal",
+            "modal_id": "m1"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "m1_save",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map",
+            "m1_cancel",
+            "m1_open_m2",
+            "m2_alt"
+          ],
+          "actual_focus": "tb_next",
+          "fallback_reason": "following_sibling"
+        },
+        {
+          "step": 26,
+          "action": {
+            "type": "set_attr",
+            "id": "m1",
+            "attrs": {
+              "hidden": true
+            }
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map",
+            "m2_alt"
+          ],
+          "actual_focus": "tb_next",
+          "fallback_reason": null
+        },
+        {
+          "step": 27,
+          "action": {
+            "type": "set_attr",
+            "id": "m2",
+            "attrs": {
+              "hidden": true
+            }
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "tb_next",
+          "fallback_reason": null
+        },
+        {
+          "step": 28,
+          "action": {
+            "type": "set_attr",
+            "id": "m3",
+            "attrs": {
+              "hidden": true
+            }
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "tb_next",
+          "fallback_reason": null
+        },
+        {
+          "step": 29,
+          "action": {
+            "type": "shift_tab"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_prev",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "tb_prev",
+          "fallback_reason": null
+        },
+        {
+          "step": 30,
+          "action": {
+            "type": "remove_node",
+            "id": "tb_prev"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "tb_next",
+          "fallback_reason": "following_sibling"
+        },
+        {
+          "step": 31,
+          "action": {
+            "type": "insert_node",
+            "parent_id": "toolbar",
+            "node": {
+              "id": "tb_inserted",
+              "tag": "button"
+            },
+            "index": 0
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_inserted",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "tb_next",
+          "fallback_reason": null
+        },
+        {
+          "step": 32,
+          "action": {
+            "type": "get_focus_order"
+          },
+          "ok": true,
+          "active_layer": "doc",
+          "modal_stack": [],
+          "candidate_sequence": [
+            "skip_nav",
+            "nav_btn_2",
+            "logo_link",
+            "nav_btn_1",
+            "tb_inserted",
+            "tb_next",
+            "float_ok",
+            "inp_name",
+            "sel_role",
+            "ta_bio",
+            "sum_adv",
+            "frame_prev",
+            "area_map"
+          ],
+          "actual_focus": "tb_next",
+          "fallback_reason": null
+        }
+      ]
+    }
+  ]
+}

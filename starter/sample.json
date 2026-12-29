@@ -1,0 +1,21 @@
+{
+  "dom": {
+    "id": "doc",
+    "tag": "body",
+    "children": [
+      {"id": "nav_home", "tag": "a", "href": "/home"},
+      {"id": "search_box", "tag": "input"},
+      {"id": "submit_btn", "tag": "button"},
+      {"id": "note", "tag": "p"}
+    ]
+  },
+  "initial_focus": null,
+  "actions": [
+    {"type": "get_focus_order"},
+    {"type": "tab"},
+    {"type": "tab"},
+    {"type": "tab"},
+    {"type": "tab"},
+    {"type": "shift_tab"}
+  ]
+}

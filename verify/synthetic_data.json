@@ -1,0 +1,3627 @@
+[
+  {
+    "id": "core_01_positive_tabindex_ascending_before_zero",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "tabindex",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "z1",
+            "tag": "button"
+          },
+          {
+            "id": "p3",
+            "tag": "button",
+            "tabindex": 3
+          },
+          {
+            "id": "p1",
+            "tag": "input",
+            "tabindex": 1
+          },
+          {
+            "id": "z2",
+            "tag": "a",
+            "href": "/about"
+          },
+          {
+            "id": "p2",
+            "tag": "div",
+            "tabindex": 2
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "shift_tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_02_positive_tabindex_tie_breaks_by_dom_order",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "tabindex",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "c1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "t2_first",
+                "tag": "button",
+                "tabindex": 2
+              },
+              {
+                "id": "t1_first",
+                "tag": "button",
+                "tabindex": 1
+              }
+            ]
+          },
+          {
+            "id": "t2_second",
+            "tag": "input",
+            "tabindex": 2
+          },
+          {
+            "id": "c2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "t1_second",
+                "tag": "div",
+                "tabindex": 1
+              },
+              {
+                "id": "t2_third",
+                "tag": "button",
+                "tabindex": 2
+              }
+            ]
+          },
+          {
+            "id": "z0",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "shift_tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_03_tabindex_neg1_programmatic_only",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "tabindex",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "h_neg",
+            "tag": "h2",
+            "tabindex": -1
+          },
+          {
+            "id": "b2",
+            "tag": "button"
+          },
+          {
+            "id": "btn_neg",
+            "tag": "button",
+            "tabindex": -1
+          },
+          {
+            "id": "b3",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "focus",
+          "id": "h_neg"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "focus",
+          "id": "h_neg"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "focus",
+          "id": "btn_neg"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "focus",
+          "id": "btn_neg"
+        },
+        {
+          "type": "shift_tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_04_tabindex_neg1_interior_with_positive_tabindex",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "tabindex",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "neg_before",
+            "tag": "div",
+            "tabindex": -1
+          },
+          {
+            "id": "z1",
+            "tag": "button"
+          },
+          {
+            "id": "neg_mid",
+            "tag": "div",
+            "tabindex": -1
+          },
+          {
+            "id": "p1",
+            "tag": "button",
+            "tabindex": 1
+          },
+          {
+            "id": "z2",
+            "tag": "button"
+          },
+          {
+            "id": "p2",
+            "tag": "button",
+            "tabindex": 2
+          },
+          {
+            "id": "neg_after",
+            "tag": "div",
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "focus",
+          "id": "neg_before"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "focus",
+          "id": "neg_before"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "focus",
+          "id": "neg_mid"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "focus",
+          "id": "neg_mid"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "focus",
+          "id": "neg_after"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "focus",
+          "id": "neg_after"
+        },
+        {
+          "type": "shift_tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_05_disabled_controls_excluded",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "visibility",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "b_ok1",
+            "tag": "button"
+          },
+          {
+            "id": "b_dis_nat",
+            "tag": "button",
+            "disabled": true
+          },
+          {
+            "id": "b_dis_pos",
+            "tag": "input",
+            "disabled": true,
+            "tabindex": 1
+          },
+          {
+            "id": "b_dis_neg",
+            "tag": "div",
+            "disabled": true,
+            "tabindex": -1
+          },
+          {
+            "id": "dis_wrap",
+            "tag": "div",
+            "children": [
+              {
+                "id": "child_inside_dis_wrap",
+                "tag": "button"
+              }
+            ],
+            "disabled": true
+          },
+          {
+            "id": "b_ok2",
+            "tag": "select"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "focus",
+          "id": "b_dis_nat"
+        },
+        {
+          "type": "focus",
+          "id": "b_dis_pos"
+        },
+        {
+          "type": "focus",
+          "id": "b_dis_neg"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_06_hidden_and_display_none_subtree_masking",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "visibility",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "hid_anc",
+            "tag": "div",
+            "children": [
+              {
+                "id": "hid_child",
+                "tag": "button",
+                "tabindex": 1
+              },
+              {
+                "id": "hid_deep",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "hid_neg",
+                    "tag": "div",
+                    "tabindex": -1
+                  }
+                ]
+              }
+            ],
+            "hidden": true
+          },
+          {
+            "id": "none_anc",
+            "tag": "section",
+            "children": [
+              {
+                "id": "none_child",
+                "tag": "input"
+              },
+              {
+                "id": "none_link",
+                "tag": "a",
+                "href": "/x",
+                "tabindex": 2
+              }
+            ],
+            "display": "none"
+          },
+          {
+            "id": "self_hid",
+            "tag": "button",
+            "hidden": true
+          },
+          {
+            "id": "self_none",
+            "tag": "button",
+            "display": "none"
+          },
+          {
+            "id": "b2",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "focus",
+          "id": "hid_child"
+        },
+        {
+          "type": "focus",
+          "id": "hid_neg"
+        },
+        {
+          "type": "focus",
+          "id": "none_child"
+        },
+        {
+          "type": "focus",
+          "id": "self_hid"
+        },
+        {
+          "type": "focus",
+          "id": "self_none"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_07_inert_subtree_masking",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "visibility",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "inert_anc",
+            "tag": "div",
+            "children": [
+              {
+                "id": "inert_pos",
+                "tag": "button",
+                "tabindex": 1
+              },
+              {
+                "id": "inert_neg",
+                "tag": "div",
+                "tabindex": -1
+              },
+              {
+                "id": "inert_vis_override",
+                "tag": "button",
+                "visibility": "visible"
+              }
+            ],
+            "inert": true
+          },
+          {
+            "id": "self_inert",
+            "tag": "button",
+            "inert": true
+          },
+          {
+            "id": "b2",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "focus",
+          "id": "inert_pos"
+        },
+        {
+          "type": "focus",
+          "id": "inert_neg"
+        },
+        {
+          "type": "focus",
+          "id": "inert_vis_override"
+        },
+        {
+          "type": "focus",
+          "id": "self_inert"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "shift_tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_08_visibility_hidden_with_visible_override",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "visibility",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "b0",
+            "tag": "button"
+          },
+          {
+            "id": "v_hid",
+            "tag": "div",
+            "children": [
+              {
+                "id": "v_inh_hid",
+                "tag": "button"
+              },
+              {
+                "id": "v_vis_wrap",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "v_vis_btn",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "v_vis_nested",
+                    "tag": "span",
+                    "children": [
+                      {
+                        "id": "v_inh_vis",
+                        "tag": "input"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v_re_hid",
+                    "tag": "div",
+                    "children": [
+                      {
+                        "id": "v_re_hid_btn",
+                        "tag": "button"
+                      }
+                    ],
+                    "visibility": "hidden"
+                  }
+                ],
+                "visibility": "visible"
+              }
+            ],
+            "visibility": "hidden"
+          },
+          {
+            "id": "b_end",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "focus",
+          "id": "v_inh_hid"
+        },
+        {
+          "type": "focus",
+          "id": "v_re_hid_btn"
+        },
+        {
+          "type": "focus",
+          "id": "v_vis_btn"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "shift_tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_09_visibility_override_blocked_by_hidden_display_inert_disabled",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "visibility",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "ok_btn",
+            "tag": "button"
+          },
+          {
+            "id": "a_hid",
+            "tag": "div",
+            "children": [
+              {
+                "id": "v1",
+                "tag": "button",
+                "visibility": "visible"
+              }
+            ],
+            "hidden": true
+          },
+          {
+            "id": "a_none",
+            "tag": "div",
+            "children": [
+              {
+                "id": "v2",
+                "tag": "button",
+                "visibility": "visible"
+              }
+            ],
+            "display": "none"
+          },
+          {
+            "id": "a_inert",
+            "tag": "div",
+            "children": [
+              {
+                "id": "v3",
+                "tag": "button",
+                "visibility": "visible"
+              }
+            ],
+            "inert": true
+          },
+          {
+            "id": "a_vhid",
+            "tag": "div",
+            "children": [
+              {
+                "id": "v4_dis",
+                "tag": "button",
+                "visibility": "visible",
+                "disabled": true
+              }
+            ],
+            "visibility": "hidden"
+          },
+          {
+            "id": "a_vhid2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "v5_ok",
+                "tag": "button",
+                "visibility": "visible"
+              }
+            ],
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "focus",
+          "id": "v1"
+        },
+        {
+          "type": "focus",
+          "id": "v2"
+        },
+        {
+          "type": "focus",
+          "id": "v3"
+        },
+        {
+          "type": "focus",
+          "id": "v4_dis"
+        },
+        {
+          "type": "focus",
+          "id": "v5_ok"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_10_single_modal_trap_and_wrap",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "bg1",
+            "tag": "button"
+          },
+          {
+            "id": "open_btn",
+            "tag": "button"
+          },
+          {
+            "id": "bg2",
+            "tag": "button"
+          },
+          {
+            "id": "modal1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m_in",
+                "tag": "input"
+              },
+              {
+                "id": "m_ok",
+                "tag": "button"
+              },
+              {
+                "id": "m_cancel",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "open_btn",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "modal1"
+        },
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "focus",
+          "id": "bg1"
+        },
+        {
+          "type": "focus",
+          "id": "open_btn"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_11_modal_initial_focus_autofocus_priority",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "trig",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "first_btn",
+                "tag": "button",
+                "tabindex": 1
+              },
+              {
+                "id": "af_disabled",
+                "tag": "input",
+                "autofocus": true,
+                "disabled": true
+              },
+              {
+                "id": "af_hidden_box",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "af_hidden",
+                    "tag": "input",
+                    "autofocus": true
+                  }
+                ],
+                "hidden": true
+              },
+              {
+                "id": "af_winner",
+                "tag": "h2",
+                "tabindex": -1,
+                "autofocus": true
+              },
+              {
+                "id": "after_af",
+                "tag": "button"
+              },
+              {
+                "id": "af_second",
+                "tag": "input",
+                "autofocus": true
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_12_modal_initial_focus_positive_tabindex_and_root_fallback",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "trig",
+            "tag": "button"
+          },
+          {
+            "id": "m_pos",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m_z1",
+                "tag": "button"
+              },
+              {
+                "id": "m_p1",
+                "tag": "input",
+                "tabindex": 1
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m_empty",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m_txt",
+                "tag": "p"
+              },
+              {
+                "id": "m_dis",
+                "tag": "button",
+                "disabled": true
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m_pos"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m_empty"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "focus",
+          "id": "trig"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_13_nested_three_level_modals_lifo",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "doc_open",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_a",
+                "tag": "button"
+              },
+              {
+                "id": "m1_open2",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m2_open3",
+                "tag": "button"
+              },
+              {
+                "id": "m2_b",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m3",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m3_x",
+                "tag": "input"
+              },
+              {
+                "id": "m3_y",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "doc_open",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "focus",
+          "id": "m1_a"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m3"
+        },
+        {
+          "type": "focus",
+          "id": "m2_b"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_14_nested_modal_force_close_outer_unwinds_children",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "doc_trig",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_trig",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m2_trig",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m3",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m3_btn",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "doc_trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m3"
+        },
+        {
+          "type": "close_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m3"
+        },
+        {
+          "type": "close_modal",
+          "modal_id": "m1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_15_fallback_tier1_trigger_removed_following_sibling",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "toolbar",
+            "tag": "div",
+            "children": [
+              {
+                "id": "b_prev",
+                "tag": "button"
+              },
+              {
+                "id": "b_trig",
+                "tag": "button"
+              },
+              {
+                "id": "b_neg",
+                "tag": "div",
+                "tabindex": -1
+              },
+              {
+                "id": "b_dis",
+                "tag": "button",
+                "disabled": true
+              },
+              {
+                "id": "b_next",
+                "tag": "button"
+              },
+              {
+                "id": "b_next2",
+                "tag": "button"
+              }
+            ]
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m_ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "b_trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "remove_node",
+          "id": "b_trig"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_16_fallback_tier2_trigger_removed_preceding_sibling",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "toolbar",
+            "tag": "div",
+            "children": [
+              {
+                "id": "b_p1",
+                "tag": "button"
+              },
+              {
+                "id": "b_p2",
+                "tag": "button"
+              },
+              {
+                "id": "b_p_neg",
+                "tag": "div",
+                "tabindex": -1
+              },
+              {
+                "id": "b_trig",
+                "tag": "button"
+              },
+              {
+                "id": "b_f_hid",
+                "tag": "button",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m_ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "b_trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "remove_node",
+          "id": "b_trig"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_17_fallback_tier3_focusable_ancestor_tabindex_neg1",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "top_btn",
+            "tag": "button"
+          },
+          {
+            "id": "card",
+            "tag": "section",
+            "children": [
+              {
+                "id": "inner",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "b_trig",
+                    "tag": "button"
+                  }
+                ]
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "after_btn",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m_ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "b_trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "remove_node",
+          "id": "b_trig"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_18_fallback_tier4_scope_first_sequential",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "doc_z",
+            "tag": "button"
+          },
+          {
+            "id": "doc_p",
+            "tag": "button",
+            "tabindex": 1
+          },
+          {
+            "id": "box",
+            "tag": "div",
+            "children": [
+              {
+                "id": "trig1",
+                "tag": "button"
+              }
+            ]
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_z",
+                "tag": "button"
+              },
+              {
+                "id": "m1_p",
+                "tag": "button",
+                "tabindex": 1
+              },
+              {
+                "id": "m1_box",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "trig2",
+                    "tag": "button"
+                  }
+                ]
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m2_ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "trig1",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "focus",
+          "id": "trig2"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "remove_node",
+          "id": "trig2"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "remove_node",
+          "id": "trig1"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_19_fallback_tier5_scope_root_neg1_and_none",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "trig",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_trig",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m2_ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "remove_node",
+          "id": "m1_trig"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "remove_node",
+          "id": "trig"
+        },
+        {
+          "type": "set_attr",
+          "id": "m1",
+          "attrs": {
+            "hidden": true
+          }
+        },
+        {
+          "type": "set_attr",
+          "id": "m2",
+          "attrs": {
+            "hidden": true
+          }
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core_20_live_remove_and_set_attr_on_active_element",
+    "category": "core",
+    "sub_category": "core",
+    "feature_class": "mutation",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "sec",
+            "tag": "section",
+            "children": [
+              {
+                "id": "b1",
+                "tag": "button"
+              },
+              {
+                "id": "b2",
+                "tag": "button"
+              },
+              {
+                "id": "b3",
+                "tag": "button"
+              },
+              {
+                "id": "b4",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "tail",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": "b2",
+      "actions": [
+        {
+          "type": "remove_node",
+          "id": "b2"
+        },
+        {
+          "type": "set_attr",
+          "id": "b3",
+          "attrs": {
+            "disabled": true
+          }
+        },
+        {
+          "type": "set_attr",
+          "id": "b4",
+          "attrs": {
+            "hidden": true
+          }
+        },
+        {
+          "type": "set_attr",
+          "id": "b1",
+          "attrs": {
+            "visibility": "hidden"
+          }
+        },
+        {
+          "type": "set_attr",
+          "id": "sec",
+          "attrs": {
+            "inert": true
+          }
+        },
+        {
+          "type": "set_attr",
+          "id": "tail",
+          "attrs": {
+            "display": "none"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_01_trigger_disabled_hidden_inert_while_modal_open",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "grp",
+            "tag": "div",
+            "children": [
+              {
+                "id": "t1",
+                "tag": "button"
+              },
+              {
+                "id": "t2",
+                "tag": "button"
+              },
+              {
+                "id": "t3",
+                "tag": "button"
+              }
+            ]
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "t1",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "set_attr",
+          "id": "t1",
+          "attrs": {
+            "disabled": true
+          }
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "set_attr",
+          "id": "t2",
+          "attrs": {
+            "hidden": true
+          }
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "set_attr",
+          "id": "t3",
+          "attrs": {
+            "inert": true
+          }
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_02_trigger_ancestor_hidden_while_modal_open",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "outer",
+            "tag": "section",
+            "children": [
+              {
+                "id": "panel",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "p_trig",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "p_sib",
+                    "tag": "button"
+                  }
+                ],
+                "tabindex": -1
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "other",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "p_trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "set_attr",
+          "id": "panel",
+          "attrs": {
+            "hidden": true
+          }
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_03_trigger_parent_removed_while_modal_open",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "outer",
+            "tag": "section",
+            "children": [
+              {
+                "id": "panel",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "p_trig",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "p_sib",
+                    "tag": "button"
+                  }
+                ]
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "p_trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "remove_node",
+          "id": "panel"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_04_siblings_mutated_after_trigger_removed",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "list",
+            "tag": "div",
+            "children": [
+              {
+                "id": "s0",
+                "tag": "button"
+              },
+              {
+                "id": "s1",
+                "tag": "button"
+              },
+              {
+                "id": "trig",
+                "tag": "button"
+              },
+              {
+                "id": "s2",
+                "tag": "button"
+              },
+              {
+                "id": "s3",
+                "tag": "button"
+              }
+            ]
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "remove_node",
+          "id": "trig"
+        },
+        {
+          "type": "remove_node",
+          "id": "s0"
+        },
+        {
+          "type": "insert_node",
+          "parent_id": "list",
+          "node": {
+            "id": "s_new_before",
+            "tag": "button"
+          },
+          "index": 0
+        },
+        {
+          "type": "remove_node",
+          "id": "s2"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_05_sibling_wrapper_descendant_nearest_search",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "bar",
+            "tag": "div",
+            "children": [
+              {
+                "id": "w_prev",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "p1",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "p2",
+                    "tag": "button"
+                  }
+                ]
+              },
+              {
+                "id": "trig1",
+                "tag": "button"
+              },
+              {
+                "id": "w_next",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "n1",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "n2",
+                    "tag": "button"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "bar2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "w_prev2",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "q1",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "q2",
+                    "tag": "button"
+                  }
+                ]
+              },
+              {
+                "id": "trig2",
+                "tag": "button"
+              }
+            ]
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "trig1",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1",
+          "trigger_id": "trig1"
+        },
+        {
+          "type": "remove_node",
+          "id": "trig1"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m1",
+          "trigger_id": "trig2"
+        },
+        {
+          "type": "remove_node",
+          "id": "trig2"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_06_modal_node_itself_removed_while_open",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "open1",
+            "tag": "button"
+          },
+          {
+            "id": "after1",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_btn",
+                "tag": "button"
+              },
+              {
+                "id": "m2",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "m2_btn",
+                    "tag": "button"
+                  }
+                ],
+                "tabindex": -1
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "open1",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "remove_node",
+          "id": "m1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_07_portal_sibling_modals_vs_dom_nested_modals",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "doc_btn",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_open",
+                "tag": "button"
+              },
+              {
+                "id": "m2_nested",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "m2_n_btn",
+                    "tag": "button"
+                  }
+                ],
+                "tabindex": -1,
+                "hidden": true
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m2_portal",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m2_p_btn",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "doc_btn",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "set_attr",
+          "id": "m2_nested",
+          "attrs": {
+            "hidden": false
+          }
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2_nested"
+        },
+        {
+          "type": "focus",
+          "id": "m1_open"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "set_attr",
+          "id": "m2_nested",
+          "attrs": {
+            "hidden": true
+          }
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2_portal"
+        },
+        {
+          "type": "focus",
+          "id": "m1_open"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_08_modal_trigger_outside_outer_modal_scope",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "doc_btn",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_first",
+                "tag": "button"
+              },
+              {
+                "id": "m1_second",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m2_ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "doc_btn",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2",
+          "trigger_id": "doc_btn"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_09_modal_opened_with_no_trigger_doc_vs_outer_modal",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "doc_btn",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_btn",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m2_btn",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "blur"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_10_modal_zero_focusables_unfocusable_root",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "doc_btn",
+            "tag": "button"
+          },
+          {
+            "id": "m_plain",
+            "tag": "div",
+            "children": [
+              {
+                "id": "txt",
+                "tag": "span"
+              }
+            ]
+          }
+        ]
+      },
+      "initial_focus": "doc_btn",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m_plain"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "focus",
+          "id": "doc_btn"
+        },
+        {
+          "type": "focus",
+          "id": "m_plain"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_11_modal_tabindex_neg1_root_tab_into_positive_tabindex",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "tabindex",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "doc_btn",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m_z1",
+                "tag": "button"
+              },
+              {
+                "id": "m_p2",
+                "tag": "button",
+                "tabindex": 2
+              },
+              {
+                "id": "m_z2",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "doc_btn",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "focus",
+          "id": "m1"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "focus",
+          "id": "m1"
+        },
+        {
+          "type": "shift_tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_12_visibility_collapse_and_re_hide_chain",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "visibility",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "l1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "b_l1",
+                "tag": "button"
+              },
+              {
+                "id": "l2",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "b_l2",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "l3",
+                    "tag": "div",
+                    "children": [
+                      {
+                        "id": "b_l3",
+                        "tag": "button"
+                      },
+                      {
+                        "id": "l4",
+                        "tag": "div",
+                        "children": [
+                          {
+                            "id": "b_l4",
+                            "tag": "button"
+                          }
+                        ],
+                        "visibility": "visible"
+                      }
+                    ],
+                    "visibility": "collapse"
+                  }
+                ],
+                "visibility": "visible"
+              }
+            ],
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "set_attr",
+          "id": "l4",
+          "attrs": {
+            "visibility": null
+          }
+        },
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "set_attr",
+          "id": "l3",
+          "attrs": {
+            "visibility": null
+          }
+        },
+        {
+          "type": "get_focus_order"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_13_set_attr_tabindex_transitions",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "mutation",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "d1",
+            "tag": "div"
+          },
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "b2",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "set_attr",
+          "id": "d1",
+          "attrs": {
+            "tabindex": 0
+          }
+        },
+        {
+          "type": "focus",
+          "id": "d1"
+        },
+        {
+          "type": "set_attr",
+          "id": "d1",
+          "attrs": {
+            "tabindex": -1
+          }
+        },
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "set_attr",
+          "id": "d1",
+          "attrs": {
+            "tabindex": null
+          }
+        },
+        {
+          "type": "set_attr",
+          "id": "b2",
+          "attrs": {
+            "tabindex": "1"
+          }
+        },
+        {
+          "type": "get_focus_order"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_14_native_tags_full_coverage_and_area_href",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "tabindex",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "t_btn",
+            "tag": "button"
+          },
+          {
+            "id": "t_inp",
+            "tag": "input"
+          },
+          {
+            "id": "t_sel",
+            "tag": "select"
+          },
+          {
+            "id": "t_ta",
+            "tag": "textarea"
+          },
+          {
+            "id": "t_sum",
+            "tag": "summary"
+          },
+          {
+            "id": "t_ifr",
+            "tag": "iframe"
+          },
+          {
+            "id": "t_a_ok",
+            "tag": "a",
+            "href": "https://example.org"
+          },
+          {
+            "id": "t_a_ws",
+            "tag": "a",
+            "href": "   "
+          },
+          {
+            "id": "t_area_ok",
+            "tag": "area",
+            "href": "#sec"
+          },
+          {
+            "id": "t_area_no",
+            "tag": "area"
+          },
+          {
+            "id": "t_str_pos",
+            "tag": "div",
+            "tabindex": "2"
+          },
+          {
+            "id": "t_str_zero",
+            "tag": "span",
+            "tabindex": "0"
+          },
+          {
+            "id": "t_str_neg",
+            "tag": "span",
+            "tabindex": "-1"
+          },
+          {
+            "id": "t_bool_bad",
+            "tag": "div",
+            "tabindex": true
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "focus",
+          "id": "t_str_neg"
+        },
+        {
+          "type": "focus",
+          "id": "t_a_ws"
+        },
+        {
+          "type": "focus",
+          "id": "t_area_no"
+        },
+        {
+          "type": "focus",
+          "id": "t_bool_bad"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_15_invalid_and_noop_actions_preserve_state",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "mutation",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_b",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "b1",
+      "actions": [
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "missing"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "doc"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "close_modal",
+          "modal_id": "missing"
+        },
+        {
+          "type": "remove_node",
+          "id": "doc"
+        },
+        {
+          "type": "remove_node",
+          "id": "missing"
+        },
+        {
+          "type": "set_attr",
+          "id": "missing",
+          "attrs": {
+            "disabled": true
+          }
+        },
+        {
+          "type": "insert_node",
+          "parent_id": "missing",
+          "node": {
+            "id": "x",
+            "tag": "button"
+          }
+        },
+        {
+          "type": "insert_node",
+          "parent_id": "doc",
+          "node": {
+            "id": "b1",
+            "tag": "button"
+          }
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_16_live_ancestor_set_attr_invalidates_focus_inside_modal",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "bg",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_grp",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "m1_a",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "m1_b",
+                    "tag": "button"
+                  }
+                ]
+              },
+              {
+                "id": "m1_fallback",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "bg",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "set_attr",
+          "id": "m1_grp",
+          "attrs": {
+            "inert": true
+          }
+        },
+        {
+          "type": "set_attr",
+          "id": "m1_fallback",
+          "attrs": {
+            "display": "none"
+          }
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_17_tier3_never_prematurely_hits_scope_root_before_tier4",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "doc_trig",
+            "tag": "button"
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_other",
+                "tag": "button"
+              },
+              {
+                "id": "m1_wrap",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "m1_trig",
+                    "tag": "button"
+                  }
+                ]
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m2_ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "doc_trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "focus",
+          "id": "m1_trig"
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "remove_node",
+          "id": "m1_trig"
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_18_re_inserted_trigger_direct_restoration",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "restoration",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "bar",
+            "tag": "div",
+            "children": [
+              {
+                "id": "trig",
+                "tag": "button"
+              },
+              {
+                "id": "sib",
+                "tag": "button"
+              }
+            ]
+          },
+          {
+            "id": "other",
+            "tag": "div",
+            "children": []
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "ok",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1
+          }
+        ]
+      },
+      "initial_focus": "trig",
+      "actions": [
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "remove_node",
+          "id": "trig"
+        },
+        {
+          "type": "insert_node",
+          "parent_id": "other",
+          "node": {
+            "id": "trig",
+            "tag": "button"
+          }
+        },
+        {
+          "type": "close_modal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge_19_complex_app_shell_stress_multi_modal_mutations",
+    "category": "boundary_and_regression",
+    "sub_category": "edge",
+    "feature_class": "modal",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "hdr",
+            "tag": "header",
+            "children": [
+              {
+                "id": "logo_link",
+                "tag": "a",
+                "href": "/"
+              },
+              {
+                "id": "skip_nav",
+                "tag": "a",
+                "href": "#main",
+                "tabindex": 1
+              },
+              {
+                "id": "nav_btn_1",
+                "tag": "button"
+              },
+              {
+                "id": "nav_btn_dis",
+                "tag": "button",
+                "disabled": true
+              },
+              {
+                "id": "nav_btn_2",
+                "tag": "button",
+                "tabindex": 2
+              }
+            ]
+          },
+          {
+            "id": "bg_drawer",
+            "tag": "aside",
+            "children": [
+              {
+                "id": "drawer_search",
+                "tag": "input",
+                "tabindex": 1
+              },
+              {
+                "id": "drawer_close",
+                "tag": "button"
+              }
+            ],
+            "inert": true
+          },
+          {
+            "id": "main",
+            "tag": "main",
+            "children": [
+              {
+                "id": "sec_status",
+                "tag": "h2",
+                "tabindex": -1
+              },
+              {
+                "id": "toolbar",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "tb_prev",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "tb_open_m1",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "tb_badge",
+                    "tag": "span",
+                    "tabindex": -1
+                  },
+                  {
+                    "id": "tb_next",
+                    "tag": "button"
+                  }
+                ]
+              },
+              {
+                "id": "float_host",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "float_hidden_btn",
+                    "tag": "button"
+                  },
+                  {
+                    "id": "float_visible_box",
+                    "tag": "div",
+                    "children": [
+                      {
+                        "id": "float_ok",
+                        "tag": "button"
+                      },
+                      {
+                        "id": "float_rehidden",
+                        "tag": "button",
+                        "visibility": "hidden"
+                      }
+                    ],
+                    "visibility": "visible"
+                  }
+                ],
+                "visibility": "hidden"
+              },
+              {
+                "id": "ghost_box",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "ghost_btn",
+                    "tag": "button",
+                    "visibility": "visible"
+                  }
+                ],
+                "display": "none"
+              },
+              {
+                "id": "form_sec",
+                "tag": "section",
+                "children": [
+                  {
+                    "id": "inp_name",
+                    "tag": "input"
+                  },
+                  {
+                    "id": "sel_role",
+                    "tag": "select"
+                  },
+                  {
+                    "id": "ta_bio",
+                    "tag": "textarea"
+                  },
+                  {
+                    "id": "sum_adv",
+                    "tag": "summary"
+                  },
+                  {
+                    "id": "frame_prev",
+                    "tag": "iframe"
+                  },
+                  {
+                    "id": "area_map",
+                    "tag": "area",
+                    "href": "#m"
+                  }
+                ],
+                "tabindex": -1
+              }
+            ],
+            "tabindex": -1
+          },
+          {
+            "id": "m1",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m1_title",
+                "tag": "h3",
+                "tabindex": -1
+              },
+              {
+                "id": "m1_cancel",
+                "tag": "button"
+              },
+              {
+                "id": "m1_open_m2",
+                "tag": "button",
+                "autofocus": true
+              },
+              {
+                "id": "m1_save",
+                "tag": "button",
+                "tabindex": 1
+              }
+            ],
+            "tabindex": -1,
+            "hidden": true
+          },
+          {
+            "id": "m2",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m2_grp",
+                "tag": "div",
+                "children": [
+                  {
+                    "id": "m2_open_m3",
+                    "tag": "button"
+                  }
+                ]
+              },
+              {
+                "id": "m2_alt",
+                "tag": "button"
+              }
+            ],
+            "tabindex": -1,
+            "hidden": true
+          },
+          {
+            "id": "m3",
+            "tag": "div",
+            "children": [
+              {
+                "id": "m3_note",
+                "tag": "p"
+              }
+            ],
+            "tabindex": -1,
+            "hidden": true
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "focus",
+          "id": "drawer_search"
+        },
+        {
+          "type": "focus",
+          "id": "ghost_btn"
+        },
+        {
+          "type": "focus",
+          "id": "float_ok"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "focus",
+          "id": "sec_status"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "set_attr",
+          "id": "m1",
+          "attrs": {
+            "hidden": false
+          }
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "get_focus_order"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "set_attr",
+          "id": "m2",
+          "attrs": {
+            "hidden": false
+          }
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m2"
+        },
+        {
+          "type": "set_attr",
+          "id": "m3",
+          "attrs": {
+            "hidden": false
+          }
+        },
+        {
+          "type": "open_modal",
+          "modal_id": "m3"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "remove_node",
+          "id": "m2_open_m3"
+        },
+        {
+          "type": "close_modal"
+        },
+        {
+          "type": "remove_node",
+          "id": "tb_open_m1"
+        },
+        {
+          "type": "close_modal",
+          "modal_id": "m1"
+        },
+        {
+          "type": "set_attr",
+          "id": "m1",
+          "attrs": {
+            "hidden": true
+          }
+        },
+        {
+          "type": "set_attr",
+          "id": "m2",
+          "attrs": {
+            "hidden": true
+          }
+        },
+        {
+          "type": "set_attr",
+          "id": "m3",
+          "attrs": {
+            "hidden": true
+          }
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "remove_node",
+          "id": "tb_prev"
+        },
+        {
+          "type": "insert_node",
+          "parent_id": "toolbar",
+          "node": {
+            "id": "tb_inserted",
+            "tag": "button"
+          },
+          "index": 0
+        },
+        {
+          "type": "get_focus_order"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy_01_simple_flat_buttons_tab_cycle",
+    "category": "boundary_and_regression",
+    "sub_category": "legacy",
+    "feature_class": "general",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "b2",
+            "tag": "button"
+          },
+          {
+            "id": "b3",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy_02_simple_flat_shift_tab_cycle",
+    "category": "boundary_and_regression",
+    "sub_category": "legacy",
+    "feature_class": "general",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "i1",
+            "tag": "input"
+          },
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "s1",
+            "tag": "select"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "shift_tab"
+        },
+        {
+          "type": "shift_tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy_03_focus_and_blur_basic",
+    "category": "boundary_and_regression",
+    "sub_category": "legacy",
+    "feature_class": "general",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "b2",
+            "tag": "button"
+          },
+          {
+            "id": "b3",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "focus",
+          "id": "b2"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "blur"
+        },
+        {
+          "type": "shift_tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy_04_dynamic_insert_and_order",
+    "category": "boundary_and_regression",
+    "sub_category": "legacy",
+    "feature_class": "general",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "b3",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": [
+        {
+          "type": "insert_node",
+          "parent_id": "doc",
+          "node": {
+            "id": "b0",
+            "tag": "button"
+          },
+          "index": 0
+        },
+        {
+          "type": "insert_node",
+          "parent_id": "doc",
+          "node": {
+            "id": "b2",
+            "tag": "button"
+          },
+          "index": 2
+        },
+        {
+          "type": "insert_node",
+          "parent_id": "doc",
+          "node": {
+            "id": "b4",
+            "tag": "button"
+          }
+        },
+        {
+          "type": "get_focus_order"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy_05_initial_focus_valid_and_invalid",
+    "category": "boundary_and_regression",
+    "sub_category": "legacy",
+    "feature_class": "general",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "d",
+            "tag": "div"
+          },
+          {
+            "id": "b1",
+            "tag": "button"
+          },
+          {
+            "id": "b2",
+            "tag": "button"
+          }
+        ]
+      },
+      "initial_focus": "b1",
+      "actions": [
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy_06_empty_actions_and_empty_dom",
+    "category": "boundary_and_regression",
+    "sub_category": "legacy",
+    "feature_class": "general",
+    "workload": {
+      "dom": {
+        "id": "doc",
+        "tag": "body",
+        "children": [
+          {
+            "id": "d1",
+            "tag": "div"
+          },
+          {
+            "id": "p1",
+            "tag": "p"
+          }
+        ]
+      },
+      "initial_focus": null,
+      "actions": []
+    }
+  }
+]

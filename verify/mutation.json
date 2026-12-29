@@ -1,0 +1,65 @@
+{
+  "description": "10 targeted semantic mutants injected into answer/engine.py to prove 10/10 = 100% mutation kill rate.",
+  "mutants": [
+    {
+      "id": "M01_ignore_positive_tabindex_order",
+      "description": "Do not sort positive tabindex elements ahead of tabindex=0 elements",
+      "find": "positive.sort(key=lambda item: (item[0], item[1]))\n    positive_ids = [nid for _, _, nid in positive]\n    zero_ids = [nid for _, nid in zero_pairs]\n    order = positive_ids + zero_ids",
+      "replace": "positive_ids = [nid for _, _, nid in positive]\n    zero_ids = [nid for _, nid in zero_pairs]\n    order = zero_ids + positive_ids"
+    },
+    {
+      "id": "M02_leak_tabindex_neg1_into_tab_order",
+      "description": "Leak tabindex < 0 elements into sequential Tab order instead of excluding them",
+      "find": "elif kind == 0:\n            zero_pairs.append((idx, node.id))",
+      "replace": "else:\n            zero_pairs.append((idx, node.id))"
+    },
+    {
+      "id": "M03_reject_programmatic_focus_on_neg1",
+      "description": "Reject programmatic focus() on tabindex < 0 elements",
+      "find": "def _is_programmatically_focusable(node: DomNode) -> bool:\n    kind = _focus_kind(node)\n    return kind is not None",
+      "replace": "def _is_programmatically_focusable(node: DomNode) -> bool:\n    kind = _focus_kind(node)\n    return kind is not None and kind >= 0"
+    },
+    {
+      "id": "M04_ignore_inert_ancestor",
+      "description": "Ignore inert=True subtree blocking",
+      "find": "if cur.inert:\n            return True",
+      "replace": "if cur.inert:\n            pass"
+    },
+    {
+      "id": "M05_break_visibility_visible_override",
+      "description": "Treat ancestor visibility:hidden as non-overridable even when descendant sets visibility:visible",
+      "find": "def _effective_visibility(node: DomNode) -> str:\n    cur: Optional[DomNode] = node\n    while cur is not None:\n        if cur.visibility is not None:\n            return cur.visibility\n        cur = cur.parent\n    return \"visible\"",
+      "replace": "def _effective_visibility(node: DomNode) -> str:\n    cur: Optional[DomNode] = node\n    while cur is not None:\n        if cur.visibility in (\"hidden\", \"collapse\"):\n            return cur.visibility\n        cur = cur.parent\n    return \"visible\""
+    },
+    {
+      "id": "M06_allow_focus_escape_modal_trap",
+      "description": "Ignore modal_stack when computing active scope (allowing Tab and focus() to escape modal)",
+      "find": "def _active_scope_root(root: DomNode, modal_stack: List[ModalFrame], nodes_by_id: Dict[str, DomNode]) -> DomNode:\n    if modal_stack:\n        return nodes_by_id[modal_stack[-1].modal_id]\n    return root",
+      "replace": "def _active_scope_root(root: DomNode, modal_stack: List[ModalFrame], nodes_by_id: Dict[str, DomNode]) -> DomNode:\n    return root"
+    },
+    {
+      "id": "M07_skip_modal_autofocus",
+      "description": "Skip autofocus priority when choosing initial modal focus",
+      "find": "for node in preorder[1:]:\n        if node.autofocus and _is_programmatically_focusable(node):\n            return node.id",
+      "replace": "for node in []:\n        if node.autofocus and _is_programmatically_focusable(node):\n            return node.id"
+    },
+    {
+      "id": "M08_no_outer_modal_unwind",
+      "description": "Pop only the single matched outer modal instead of unwinding nested child modals above it",
+      "find": "target_frame = modal_stack[idx]\n    del modal_stack[idx:]",
+      "replace": "target_frame = modal_stack.pop(idx)"
+    },
+    {
+      "id": "M09_swap_fallback_following_and_preceding",
+      "description": "Check preceding siblings before following siblings during fallback restoration",
+      "find": "        # Tier 1: Nearest sequentially focusable following sibling/node in original container\n        for sib in following_siblings:\n            found = _first_seq_in_subtree(sib)\n            if found is not None:\n                return found, \"following_sibling\"\n\n        # Tier 2: Nearest sequentially focusable preceding sibling/node in original container\n        for sib in preceding_siblings:\n            found = _last_seq_in_subtree(sib)\n            if found is not None:\n                return found, \"preceding_sibling\"",
+      "replace": "        for sib in preceding_siblings:\n            found = _last_seq_in_subtree(sib)\n            if found is not None:\n                return found, \"preceding_sibling\"\n\n        for sib in following_siblings:\n            found = _first_seq_in_subtree(sib)\n            if found is not None:\n                return found, \"following_sibling\""
+    },
+    {
+      "id": "M10_skip_tier3_focusable_ancestor",
+      "description": "Skip Tier 3 nearest focusable ancestor fallback (e.g., tabindex=-1 container)",
+      "find": "        if _is_in_scope(anc, scope_root) and _is_programmatically_focusable(anc):\n            return anc.id, \"focusable_ancestor\"",
+      "replace": "        if False and _is_in_scope(anc, scope_root) and _is_programmatically_focusable(anc):\n            return anc.id, \"focusable_ancestor\""
+    }
+  ]
+}

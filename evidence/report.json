@@ -1,0 +1,293 @@
+{
+  "task_id": "browser-focus-traversal-modal-22597",
+  "order_id": 22597,
+  "bid_id": 86437,
+  "python_version": "3.12.16",
+  "overall_passed": true,
+  "focus_path_artifact": "focus_path.json",
+  "answer_solution_parity": true,
+  "starter_control": {
+    "command": "/opt/pyenv/versions/3.12.16/bin/python3 /home/antigravity/deliveries/browser-focus-traversal-modal-22597/verify/runner.py --candidate /home/antigravity/deliveries/browser-focus-traversal-modal-22597/starter --engine-file engine.py",
+    "exit_code": 1,
+    "baseline_8_passed": true,
+    "baseline_exit_code": 0,
+    "hidden_passed": false,
+    "cases_passed": 6,
+    "cases_total": 45,
+    "blocker_count": 525,
+    "rubric_100": 37.55,
+    "first_diff": {
+      "case_id": "core_01_positive_tabindex_ascending_before_zero",
+      "step": 0,
+      "field": "candidate_sequence",
+      "expected": [
+        "p1",
+        "p2",
+        "p3",
+        "z1",
+        "z2"
+      ],
+      "actual": [
+        "z1",
+        "p3",
+        "p1",
+        "z2"
+      ]
+    }
+  },
+  "negative_control": {
+    "engine": "verify/faulty_engine.py",
+    "command": "/opt/pyenv/versions/3.12.16/bin/python3 /home/antigravity/deliveries/browser-focus-traversal-modal-22597/verify/runner.py --candidate /home/antigravity/deliveries/browser-focus-traversal-modal-22597/verify --engine-file faulty_engine.py",
+    "exit_code": 1,
+    "baseline_8_passed": true,
+    "baseline_exit_code": 0,
+    "hidden_passed": false,
+    "cases_passed": 25,
+    "cases_total": 45,
+    "blocker_count": 113,
+    "rubric_100": 67.2,
+    "first_diff": {
+      "case_id": "core_08_visibility_hidden_with_visible_override",
+      "step": 0,
+      "field": "candidate_sequence",
+      "expected": [
+        "b0",
+        "v_vis_btn",
+        "v_inh_vis",
+        "b_end"
+      ],
+      "actual": [
+        "b0",
+        "b_end"
+      ]
+    }
+  },
+  "reference_control": {
+    "command": "/opt/pyenv/versions/3.12.16/bin/python3 /home/antigravity/deliveries/browser-focus-traversal-modal-22597/verify/runner.py --candidate /home/antigravity/deliveries/browser-focus-traversal-modal-22597/answer --engine-file engine.py",
+    "exit_code": 0,
+    "baseline_8_passed": true,
+    "baseline_exit_code": 0,
+    "solution_self_tests_passed": true,
+    "solution_self_tests_exit_code": 0,
+    "hidden_passed": true,
+    "cases_passed": 45,
+    "cases_total": 45,
+    "by_category": {
+      "core": {
+        "passed": 20,
+        "total": 20
+      },
+      "boundary_and_regression": {
+        "passed": 25,
+        "total": 25
+      }
+    },
+    "by_sub_category": {
+      "core": {
+        "passed": 20,
+        "total": 20
+      },
+      "edge": {
+        "passed": 19,
+        "total": 19
+      },
+      "legacy": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "blocker_count": 0,
+    "rubric": {
+      "core_behavior": 1.0,
+      "core_behavior_pts": 40.0,
+      "boundary_and_regression": 1.0,
+      "boundary_and_regression_pts": 20.0,
+      "code_quality": 1.0,
+      "code_quality_pts": 15.0,
+      "test_quality": 1.0,
+      "test_quality_pts": 15.0,
+      "modification_scope": 1.0,
+      "modification_scope_pts": 5.0,
+      "code_style": 1.0,
+      "code_style_pts": 5.0,
+      "weighted_total": 1.0,
+      "weighted_total_100": 100.0
+    }
+  },
+  "mutation_testing": {
+    "killed": 10,
+    "total": 10,
+    "kill_rate": 1.0,
+    "mutants": [
+      {
+        "id": "M01_ignore_positive_tabindex_order",
+        "killed": true,
+        "cases_passed": 35,
+        "blocker_count": 76,
+        "first_diff": {
+          "case_id": "core_01_positive_tabindex_ascending_before_zero",
+          "step": 0,
+          "field": "candidate_sequence",
+          "expected": [
+            "p1",
+            "p2",
+            "p3",
+            "z1",
+            "z2"
+          ],
+          "actual": [
+            "z1",
+            "z2",
+            "p3",
+            "p1",
+            "p2"
+          ]
+        }
+      },
+      {
+        "id": "M02_leak_tabindex_neg1_into_tab_order",
+        "killed": true,
+        "cases_passed": 15,
+        "blocker_count": 211,
+        "first_diff": {
+          "case_id": "core_03_tabindex_neg1_programmatic_only",
+          "step": 0,
+          "field": "candidate_sequence",
+          "expected": [
+            "b1",
+            "b2",
+            "b3"
+          ],
+          "actual": [
+            "b1",
+            "h_neg",
+            "b2",
+            "btn_neg",
+            "b3"
+          ]
+        }
+      },
+      {
+        "id": "M03_reject_programmatic_focus_on_neg1",
+        "killed": true,
+        "cases_passed": 31,
+        "blocker_count": 61,
+        "first_diff": {
+          "case_id": "core_03_tabindex_neg1_programmatic_only",
+          "step": 5,
+          "field": "ok",
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "M04_ignore_inert_ancestor",
+        "killed": true,
+        "cases_passed": 39,
+        "blocker_count": 118,
+        "first_diff": {
+          "case_id": "core_07_inert_subtree_masking",
+          "step": 0,
+          "field": "candidate_sequence",
+          "expected": [
+            "b1",
+            "b2"
+          ],
+          "actual": [
+            "inert_pos",
+            "b1",
+            "inert_vis_override",
+            "self_inert",
+            "b2"
+          ]
+        }
+      },
+      {
+        "id": "M05_break_visibility_visible_override",
+        "killed": true,
+        "cases_passed": 41,
+        "blocker_count": 44,
+        "first_diff": {
+          "case_id": "core_08_visibility_hidden_with_visible_override",
+          "step": 0,
+          "field": "candidate_sequence",
+          "expected": [
+            "b0",
+            "v_vis_btn",
+            "v_inh_vis",
+            "b_end"
+          ],
+          "actual": [
+            "b0",
+            "b_end"
+          ]
+        }
+      },
+      {
+        "id": "M06_allow_focus_escape_modal_trap",
+        "killed": true,
+        "cases_passed": 19,
+        "blocker_count": 243,
+        "first_diff": {
+          "case_id": "core_10_single_modal_trap_and_wrap",
+          "step": 0,
+          "field": "active_scope",
+          "expected": "modal1",
+          "actual": "doc"
+        }
+      },
+      {
+        "id": "M07_skip_modal_autofocus",
+        "killed": true,
+        "cases_passed": 43,
+        "blocker_count": 7,
+        "first_diff": {
+          "case_id": "core_11_modal_initial_focus_autofocus_priority",
+          "step": 0,
+          "field": "active_element",
+          "expected": "af_winner",
+          "actual": "first_btn"
+        }
+      },
+      {
+        "id": "M08_no_outer_modal_unwind",
+        "killed": true,
+        "cases_passed": 43,
+        "blocker_count": 60,
+        "first_diff": {
+          "case_id": "core_14_nested_modal_force_close_outer_unwinds_children",
+          "step": 3,
+          "field": "active_element",
+          "expected": "m1_trig",
+          "actual": "m3_btn"
+        }
+      },
+      {
+        "id": "M09_swap_fallback_following_and_preceding",
+        "killed": true,
+        "cases_passed": 40,
+        "blocker_count": 20,
+        "first_diff": {
+          "case_id": "core_15_fallback_tier1_trigger_removed_following_sibling",
+          "step": 2,
+          "field": "active_element",
+          "expected": "b_next",
+          "actual": "b_prev"
+        }
+      },
+      {
+        "id": "M10_skip_tier3_focusable_ancestor",
+        "killed": true,
+        "cases_passed": 41,
+        "blocker_count": 6,
+        "first_diff": {
+          "case_id": "core_17_fallback_tier3_focusable_ancestor_tabindex_neg1",
+          "step": 2,
+          "field": "active_element",
+          "expected": "card",
+          "actual": "top_btn"
+        }
+      }
+    ]
+  }
+}
